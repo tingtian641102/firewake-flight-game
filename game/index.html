@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#092230">
+<title>FIREWAKE · 烈焰竞速</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='7' width='32' height='32' fill='%23ff5422'/%3E%3Cpath d='M7 25L13 6H28L26 11H18L17 14H24L22 19H15L13 25Z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="interface.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="squad" viewBox="0 0 110 50">
+ <path d="M0 8H40L35 16H6ZM9 20H33L31 27H15ZM18 31H31L34 38H24ZM110 8H70L75 16H104ZM101 20H77L79 27H95ZM92 31H79L76 38H86Z" fill="currentColor"/>
+ <path d="M55 0C61 13 74 19 74 30A19 19 0 1 1 36 30C36 20 49 11 55 0" fill="currentColor"/>
+ <path d="M53 43C43 41 41 34 45 26L48 31C51 27 50 19 57 16C55 24 63 27 64 32Q67 40 57 43Q61 37 55 31Q50 37 53 43" fill="var(--flame,#ff5725)"/>
+</symbol>
+<symbol id="word" viewBox="0 0 531 100">
+ <g transform="translate(19 2) skewX(-11)" fill-rule="evenodd" fill="currentColor">
+ <path d="M0 0H59V19H23V40H52V59H23V96H0V54H13V51H0V34H17V31H0Z"/>
+ <path d="M64 0H87V96H64Z"/>
+ <path d="M95 96V0H146L158 12V50L147 61L160 96H135L124 64H118V96ZM118 19V45H132L135 42V22L132 19Z"/>
+ <path d="M166 0H223V19H189V38H217V56H189V77H223V96H166Z"/>
+ <path d="M227 0H250L255 57L266 0H287L296 57L303 0H325L308 96H284L276 45L264 96H240Z"/>
+ <path d="M310 96L337 0H368L381 96H357L356 79H337L333 96ZM341 61H355L352 21Z"/>
+ <path d="M387 0H410V37L430 0H455L427 47L454 96H428L410 59V96H387Z"/>
+ <path d="M459 0H513V19H482V38H508V56H482V77H513V96H459Z"/>
+ </g>
+</symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 3Q5 1.5 6.5 2.4L21 11Q22.3 12 21 13L6.5 21.6Q5 22.5 5 21Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="m10 2 4 0 .6 2.6 2.1 1.2 2.5-.7 2 3.6-1.9 1.8v3l1.9 1.8-2 3.6-2.5-.7-2.1 1.2L14 22h-4l-.6-2.6-2.1-1.2-2.5.7-2-3.6 1.9-1.8v-3L2.8 8.7l2-3.6 2.5.7 2.1-1.2Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="exitfs" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6M9 21v-6H3m12 6v-6h6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M2 4q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1ZM12 5v15"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3zM8 3v15m8-12v15"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m3 12 6 6L21 5"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="plane" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M10.6 3q1.4-5 2.8 0l.5 5 9 5v2l-9-2-.5 5.8 3.4 2.6V23L12 22l-4.8 1v-1.6l3.4-2.6-.5-5.8-9 2v-2l9-5z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 4v16m8-16v16" stroke-width="5"/></symbol>
+<symbol id="view" viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="replay" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 3 7M4 4v7h7"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></symbol>
+<symbol id="wind" viewBox="0 0 24 24"><path d="M2 12h17a4 4 0 1 0-4-4M2 8h6a3 3 0 1 0-3-3M4 16h11a3 3 0 1 1-3 3"/></symbol>
+</defs></svg>
+<div id="sim" hidden>
+  <canvas id="landscape"></canvas>
+  <canvas id="instruments"></canvas>
+  <div id="touch">
+    <div class="stick"><i></i></div>
+    <button data-hold="more">+</button><button data-hold="less">−</button>
+    <button data-hold="action">DROP</button>
+  </div>
+  <div id="tools"></div>
+</div>
+<main id="start">
+  <div class="embers"></div>
+  <div class="brand"><svg><use href="#squad"/></svg><div>ALPINE AIR RACING<span>CASCADE SERIES</span></div></div>
+  <div class="toolbar"></div>
+  <h1 aria-label="FIREWAKE 烈焰竞速"><svg viewBox="0 0 531 100"><use href="#word"/></svg><span>烈焰竞速</span></h1>
+  <div id="actions"></div>
+  <div class="tailno"><span>RACING TEAM</span><b>FW<i>–</i>07</b></div>
+</main>
+<section id="overlay" hidden></section>
+<div id="notice" role="status"></div>
+<script src="vendor/three.min.js"></script>
+<script src="src/core.js"></script>
+<script src="src/terrain.js"></script>
+<script src="src/dynamics.js"></script>
+<script src="src/dispatch.js"></script>
+<script src="src/sky.js"></script>
+<script src="src/forest.js"></script>
+<script src="src/airframe.js"></script>
+<script src="src/rival.js"></script>
+<script src="src/effects.js"></script>
+<script src="src/chase.js"></script>
+<script src="src/cockpit.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/controls.js"></script>
+<script src="src/game.js"></script>
+<script src="src/interface.js"></script>
+</body>
+</html>
